@@ -1,0 +1,579 @@
+# Projeto TKIC World – Plano de Desenvolvimento por Etapas (.md)
+
+Este documento define as **etapas de desenvolvimento** do app/plataforma TKIC World, pensado para ser executado com o apoio de uma **IA desenvolvedora** (ex.: ChatGPT, Claude, etc.), respeitando **limite de tokens** e mantendo **controle claro de progresso**.
+
+> **Regra geral para a IA em TODAS as etapas:**
+> - Trabalhar **apenas na etapa atual**.
+> - Ao concluir a etapa:
+>   - Registrar **o que foi feito**.
+>   - Registrar **o que ainda falta no projeto como um todo** (visão macro).
+>   - Informar **qual é a próxima etapa deste documento**.
+>   - **Perguntar explicitamente** ao usuário:  
+>     _“Posso seguir para a próxima etapa (ETAPA X – Nome)?”_  
+> - Só prosseguir após o usuário autorizar.
+
+---
+
+## ✅ Checklist macro de etapas
+
+- [ ] 0. Organização inicial & leitura deste plano  
+- [ ] 1. Definir stack, criar repositório e estrutura base  
+- [ ] 2. Modelagem de domínio e banco de dados  
+- [ ] 3. Arquitetura de backend e endpoints principais  
+- [ ] 4. Sistema de autenticação e controle de acesso multinível  
+- [ ] 5. CMS base (páginas, blocos, estilos de Karate, pessoas)  
+- [ ] 6. Hierarquia mundial → continental → nacional → estadual  
+- [ ] 7. Conteúdo institucional (Sobre, História, Valores, Estilos) via CMS  
+- [ ] 8. Planos de filiação e assinaturas (Stripe – base)  
+- [ ] 9. Dashboards: filiado, instrutor, admins (mundial/cont/país/estado)  
+- [ ] 10. Loja interna (serviços TKIC + produtos oficiais)  
+- [ ] 11. Marketplace de patrocinadores e planos de patrocínio  
+- [ ] 12. Split de pagamentos multinível + configuração dinâmica de repasses  
+- [ ] 13. Verificação pública de registros e instrutores  
+- [ ] 14. Multilingue (EN / ES / PT-BR)  
+- [ ] 15. UX/UI, responsividade e refinamento visual premium  
+- [ ] 16. Segurança, LGPD, logs e auditoria  
+- [ ] 17. Testes finais, documentação e checklist de entrega
+
+---
+
+## ETAPA 0 – Organização inicial & leitura deste plano
+
+**Objetivo:**  
+Garantir que a IA compreenda o escopo, este arquivo .md e a forma de trabalho por etapas.
+
+**Tarefas da IA:**
+- Ler **todo este arquivo** e resumir em poucas linhas:
+  - O que é o projeto TKIC World.
+  - Como funciona o fluxo por etapas.
+- Confirmar com o usuário:
+  - Que vai seguir **exatamente** esta ordem de etapas.
+  - Que sempre vai **pedir permissão** antes de avançar para a próxima etapa.
+
+**Entregáveis:**
+- Resumo curto do projeto.
+- Confirmação textual do processo.
+
+**Instruções para a IA ao concluir a ETAPA 0:**
+1. Informar:  
+   - ✅ O que foi feito (ex.: “Li o documento, resumi o projeto, confirmei o processo de etapas”).  
+   - 🔜 O que ainda falta no projeto (visão macro: todas as etapas seguintes).  
+   - 📌 Próxima etapa: **ETAPA 1 – Definir stack, repositório e estrutura base**.
+2. Perguntar:  
+   > “Posso seguir para a próxima etapa (ETAPA 1 – Definir stack, repositório e estrutura base)?”
+
+---
+
+## ETAPA 1 – Definir stack, criar repositório e estrutura base
+
+**Objetivo:**  
+Escolher tecnologias principais, criar a base do projeto e organizar pastas.
+
+**Sugestão de stack (pode ser ajustada com o usuário):**
+- Frontend: React / Next.js (com SSR e SEO), TailwindCSS.
+- Backend: Node.js (NestJS/Express) ou Next API routes.
+- Banco: PostgreSQL ou MySQL (com ORM tipo Prisma).
+- Autenticação: JWT / Session + provider (ex.: NextAuth) se fizer sentido.
+- Integração de pagamentos: Stripe (Stripe Connect para marketplace).
+- Infra: Docker (opcional), .env para configs sensíveis.
+
+**Tarefas da IA:**
+- Ajudar a definir e documentar a stack final acordada.
+- Sugerir estrutura de pastas inicial (frontend, backend, shared, etc.).
+- Criar arquivos iniciais (ex.: `README`, configs básicas, `.env.example`).
+
+**Entregáveis:**
+- Stack definida e registrada no README.
+- Estrutura de diretórios proposta.
+- Instruções de setup local (como rodar o projeto).
+
+**Instruções para a IA ao concluir a ETAPA 1:**
+- Explicar o que foi criado/definido.
+- Listar ainda, em alto nível, o que falta (as etapas 2–17).
+- Indicar próxima etapa: **ETAPA 2 – Modelagem de domínio e banco de dados**.
+- Perguntar:  
+  > “Posso seguir para a próxima etapa (ETAPA 2 – Modelagem de domínio e banco de dados)?”
+
+---
+
+## ETAPA 2 – Modelagem de domínio e banco de dados
+
+**Objetivo:**  
+Definir todas as entidades, relações e estrutura de dados da plataforma.
+
+**Tarefas da IA:**
+- Mapear entidades principais, por exemplo:
+  - Usuário (tipo: filiado, instrutor, admin mundial, admin continental, admin nacional, admin estadual, patrocinador).
+  - Hierarquia geográfica: Continente, País, Estado.
+  - Filiação / Assinatura.
+  - Planos (filiação + patrocínio).
+  - Produtos (TKIC + patrocinadores).
+  - Serviços (exames, reconhecimento de graduação).
+  - Pedidos / transações.
+  - Conteúdos CMS (Página, Bloco, Estilo de Karate, Pessoa/Liderança, Documento, Evento, Notícia).
+  - Configurações globais (percentuais de repasse, chaves de API, webhooks).
+  - Logs de auditoria.
+- Desenhar (em texto ou mermaid) um diagrama ER.
+- Definir schema inicial do ORM (ex.: Prisma schema).
+
+**Entregáveis:**
+- Modelo de dados documentado.
+- Arquivo inicial de schema (mesmo que rascunho).
+
+**Instruções para a IA ao concluir a ETAPA 2:**
+- Explicar brevemente o modelo criado.
+- Dizer o que ainda não foi implementado (toda parte lógica, telas, APIs etc.).
+- Indicar próxima etapa: **ETAPA 3 – Arquitetura de backend e endpoints principais**.
+- Perguntar:  
+  > “Posso seguir para a próxima etapa (ETAPA 3 – Arquitetura de backend e endpoints principais)?”
+
+---
+
+## ETAPA 3 – Arquitetura de backend e endpoints principais
+
+**Objetivo:**  
+Definir e iniciar o backend com estrutura organizada de módulos/serviços/rotas.
+
+**Tarefas da IA:**
+- Definir a organização do backend:
+  - Módulos: auth, users, hierarchy, membership, payments, store, sponsors, cms, config, verify.
+- Criar endpoints básicos (stub), sem lógica final:
+  - `/auth/*`
+  - `/cms/*`
+  - `/hierarchy/*`
+  - `/membership/*`
+  - `/payments/*`
+  - `/store/*`
+  - `/sponsors/*`
+  - `/verify/*`
+- Configurar middlewares básicos (log, erros, CORS, etc.).
+
+**Entregáveis:**
+- Estrutura de pastas do backend.
+- Rotas principais registradas (mesmo que retornem apenas “OK” por enquanto).
+
+**Instruções para a IA ao concluir a ETAPA 3:**
+- Relatar: quais rotas existem e o que ainda é só stub.
+- Relembrar o que falta (autenticação, lógica de negócios, front, etc.).
+- Próxima etapa: **ETAPA 4 – Sistema de autenticação e controle de acesso multinível**.
+- Perguntar:  
+  > “Posso seguir para a próxima etapa (ETAPA 4 – Sistema de autenticação e controle de acesso multinível)?”
+
+---
+
+## ETAPA 4 – Sistema de autenticação e controle de acesso multinível
+
+**Objetivo:**  
+Implementar login, registro e permissões para todos os tipos de usuário.
+
+**Tarefas da IA:**
+- Implementar:
+  - Registro de usuário (com tipo/role).
+  - Login (JWT ou sessões seguras).
+  - Recuperação de senha.
+- Implementar middleware/guard de autorização com roles:
+  - Admin Mundial.
+  - Admin Continental.
+  - Admin Nacional.
+  - Admin Estadual.
+  - Instrutor (faixa preta).
+  - Filiado (aluno).
+  - Patrocinador.
+- Garantir que rotas sensíveis só sejam acessadas por perfis corretos.
+
+**Entregáveis:**
+- Endpoints de auth funcionando.
+- Middleware de proteção por role.
+
+**Instruções para a IA ao concluir a ETAPA 4:**
+- Explicar como a autenticação e autorização estão funcionando.
+- Listar o que ainda falta (principalmente CMS, hierarquia, pagamentos, etc.).
+- Próxima etapa: **ETAPA 5 – CMS base (páginas, blocos, estilos de Karate, pessoas)**.
+- Perguntar:  
+  > “Posso seguir para a próxima etapa (ETAPA 5 – CMS base)?”
+
+---
+
+## ETAPA 5 – CMS base (páginas, blocos, estilos de Karate, pessoas)
+
+**Objetivo:**  
+Criar o núcleo do CMS para que **todo conteúdo visível** (textos, imagens, blocos) seja administrável.
+
+**Tarefas da IA:**
+- Implementar modelos e APIs para:
+  - Páginas (Page).
+  - Blocos/Seções de página (PageSection) – hero, texto+imagem, cards, timeline, etc.
+  - Estilos de Karate (Shotokan, Shitoryu, etc.).
+  - Pessoas (liderança mundial/continental/nacional/estadual).
+- Criar endpoints de CRUD acessíveis **somente ao Admin Mundial**.
+- Preparar estrutura para renderização dinâmica no frontend.
+
+**Entregáveis:**
+- APIs de CMS básicas.
+- Dados de exemplo (seed) para testar (ex.: um estilo, uma página simples).
+
+**Instruções para a IA ao concluir a ETAPA 5:**
+- Explicar o que já pode ser criado/editado pelo CMS.
+- Dizer que ainda falta ligar isso ao frontend e completar outras entidades.
+- Próxima etapa: **ETAPA 6 – Hierarquia mundial → continental → nacional → estadual**.
+- Perguntar:  
+  > “Posso seguir para a próxima etapa (ETAPA 6 – Hierarquia mundial → continental → nacional → estadual)?”
+
+---
+
+## ETAPA 6 – Hierarquia mundial → continental → nacional → estadual
+
+**Objetivo:**  
+Implementar a estrutura de Continente / País / Estado e vincular admins a cada nível.
+
+**Tarefas da IA:**
+- Criar modelos e APIs para:
+  - Continente
+  - País
+  - Estado
+- Associar:
+  - Usuário admin → Continente/País/Estado correspondente.
+- Permitir ao **Admin Mundial**:
+  - Criar/editar/apagar continentes, países e estados.
+- Preparar endpoints para estatísticas básicas (número de filiados, etc.).
+
+**Entregáveis:**
+- Hierarquia funcional no backend.
+- APIs para consulta e gestão da hierarquia.
+
+**Instruções para a IA ao concluir a ETAPA 6:**
+- Descrever como a hierarquia está representada e manipulada.
+- Indicar que ainda faltam filiação, pagamentos, loja, etc.
+- Próxima etapa: **ETAPA 7 – Conteúdo institucional via CMS (Sobre, História, Valores, Estilos)**.
+- Perguntar:  
+  > “Posso seguir para a próxima etapa (ETAPA 7 – Conteúdo institucional via CMS)?”
+
+---
+
+## ETAPA 7 – Conteúdo institucional (Sobre, História, Valores, Estilos) via CMS
+
+**Objetivo:**  
+Configurar, via CMS, toda a parte institucional da TKIC (história, estilos, liderança, valores).
+
+**Tarefas da IA:**
+- Definir no CMS:
+  - Páginas: `/about`, `/about/history-karate`, `/about/tkic-history`, `/about/leadership`, `/about/values`.
+- Usar os tipos:
+  - Estilos de Karate.
+  - Pessoas (liderança).
+  - Blocos de página.
+- Deixar tudo pronto para o frontend renderizar o conteúdo institucional de forma dinâmica.
+
+**Entregáveis:**
+- APIs retornando conteúdo institucional completo.
+- Dados de exemplo (mock) para testar as telas depois.
+
+**Instruções para a IA ao concluir a ETAPA 7:**
+- Resumir quais páginas institucionais já podem ser abastecidas via CMS.
+- Relembrar que frontend ainda precisa ser implementado.
+- Próxima etapa: **ETAPA 8 – Planos de filiação e assinaturas (Stripe – base)**.
+- Perguntar:  
+  > “Posso seguir para a próxima etapa (ETAPA 8 – Planos de filiação e assinaturas)?”
+
+---
+
+## ETAPA 8 – Planos de filiação e assinaturas (Stripe – base)
+
+**Objetivo:**  
+Criar o sistema de planos de filiação e a integração inicial com Stripe (sem split ainda).
+
+**Tarefas da IA:**
+- Modelar Planos de Filiação (4 planos: faixas coloridas, 1–3 Dan, 4–6 Dan, 7–8 Dan).
+- Criar APIs para:
+  - Listar planos.
+  - Criar/editar/desativar planos via Admin Mundial.
+- Integrar Stripe:
+  - Criar assinaturas mensais.
+  - Renovação anual como conceito de contrato (pode ser documentado).
+- Configurar no painel de admin:
+  - Chaves de API Stripe e webhooks sendo lidos de configurações (não hard-coded).
+
+**Entregáveis:**
+- Assinatura básica funcionando (criar um usuário filiado com pagamento Stripe).
+- Configurações de Stripe lidas do banco/configurações, nunca fixas no código.
+
+**Instruções para a IA ao concluir a ETAPA 8:**
+- Explicar o fluxo de assinatura (criação, pagamento básico).
+- Destacar que o split de pagamento ainda será tratado na ETAPA 12.
+- Próxima etapa: **ETAPA 9 – Dashboards: filiado, instrutor, admins**.
+- Perguntar:  
+  > “Posso seguir para a próxima etapa (ETAPA 9 – Dashboards: filiado, instrutor, admins)?”
+
+---
+
+## ETAPA 9 – Dashboards: filiado, instrutor, admins
+
+**Objetivo:**  
+Criar as áreas logadas básicas para cada tipo de usuário.
+
+**Tarefas da IA:**
+- Definir endpoints e estruturas para:
+  - Dashboard do filiado (dados, status, certificados).
+  - Dashboard do instrutor (alvará, alunos, filiação em lote).
+  - Dashboards de admins (mundial/cont/nacional/estadual) com visão das suas jurisdições.
+- Incluir:
+  - Listagem de filiações.
+  - Status de assinaturas.
+  - Acesso a documentos internos (placeholder).
+
+**Entregáveis:**
+- APIs e estruturas de dados para dashboards.
+- Se possível, começar views simples no frontend.
+
+**Instruções para a IA ao concluir a ETAPA 9:**
+- Descrever quais dashboards existem e o que mostram.
+- Lembrar que ainda falta loja, marketplace, split, verificação pública etc.
+- Próxima etapa: **ETAPA 10 – Loja interna (serviços TKIC + produtos oficiais)**.
+- Perguntar:  
+  > “Posso seguir para a próxima etapa (ETAPA 10 – Loja interna)?”
+
+---
+
+## ETAPA 10 – Loja interna (serviços TKIC + produtos oficiais)
+
+**Objetivo:**  
+Criar uma loja interna para serviços (exames, reconhecimentos) e produtos oficiais TKIC.
+
+**Tarefas da IA:**
+- Modelar produtos/serviços:
+  - Tipo: serviço (exame, reconhecimento) ou produto físico.
+- Criar endpoints para:
+  - Listar produtos.
+  - Adicionar ao carrinho.
+  - Checkout (Stripe).
+- Garantir que:
+  - Textos, imagens, descrição dos produtos sejam gerenciados via CMS.
+
+**Entregáveis:**
+- API de loja funcionando (sem marketplace de patrocinadores ainda).
+- Fluxo de compra básico para um serviço e um produto oficial.
+
+**Instruções para a IA ao concluir a ETAPA 10:**
+- Explicar o que já está funcionando na loja.
+- Dizer que patrocinadores ainda serão adicionados.
+- Próxima etapa: **ETAPA 11 – Marketplace de patrocinadores e planos de patrocínio**.
+- Perguntar:  
+  > “Posso seguir para a próxima etapa (ETAPA 11 – Marketplace de patrocinadores)?”
+
+---
+
+## ETAPA 11 – Marketplace de patrocinadores e planos de patrocínio
+
+**Objetivo:**  
+Permitir que patrocinadores tenham planos de assinatura e possam vender produtos na loja.
+
+**Tarefas da IA:**
+- Modelar:
+  - Patrocinador (tipo especial de usuário).
+  - Planos de patrocínio (estadual, nacional, mundial, etc.).
+- Criar APIs para:
+  - Assinatura de planos de patrocínio (Stripe).
+  - Cadastro de produtos de patrocinadores (após aprovação).
+- Criar fluxo de aprovação de produtos pelo Admin Mundial.
+
+**Entregáveis:**
+- Patrocinador pode:
+  - Assinar um plano.
+  - Sugerir produtos.
+- Admin pode aprovar/reprovar.
+
+**Instruções para a IA ao concluir a ETAPA 11:**
+- Explicar como patrocinadores entram na plataforma e se tornam ativos.
+- Destacar que regras de repasse serão detalhadas na próxima etapa.
+- Próxima etapa: **ETAPA 12 – Split de pagamentos e repasses configuráveis**.
+- Perguntar:  
+  > “Posso seguir para a próxima etapa (ETAPA 12 – Split de pagamentos e repasses configuráveis)?”
+
+---
+
+## ETAPA 12 – Split de pagamentos multinível + configuração dinâmica de repasses
+
+**Objetivo:**  
+Implementar o split de pagamentos via Stripe Connect e permitir ajustar percentuais pelo painel.
+
+**Tarefas da IA:**
+- Implementar:
+  - Configuração de percentuais de repasse por tipo de receita:
+    - Filiações (35/15/25/25 etc., mas editáveis).
+    - Patrocínios (regras de distribuição por nível).
+    - Vendas de produtos/serviços (comissões da TKIC se aplicável).
+- Conectar:
+  - Usuários/admins de cada nível a contas recebíveis.
+- Integração com Stripe Connect:
+  - Enviar os splits para cada transação (onde fizer sentido).
+- Garantir que **percentuais e regras são lidos da base**, NUNCA fixos.
+
+**Entregáveis:**
+- Split funcionando em ambiente de teste.
+- APIs de configuração de repasse (somente Admin Mundial).
+
+**Instruções para a IA ao concluir a ETAPA 12:**
+- Explicar como os repasses estão configurados.
+- Lembrar que ainda é preciso finalizar verificação pública, multilíngue, UX/UI etc.
+- Próxima etapa: **ETAPA 13 – Verificação pública de registros e instrutores**.
+- Perguntar:  
+  > “Posso seguir para a próxima etapa (ETAPA 13 – Verificação pública)?”
+
+---
+
+## ETAPA 13 – Verificação pública de registros e instrutores
+
+**Objetivo:**  
+Permitir ao público verificar registros de filiados e instrutores via número de registro ou nome.
+
+**Tarefas da IA:**
+- Criar endpoints públicos:
+  - `/verify/membership`
+  - `/verify/instructor`
+- Implementar:
+  - Busca por número de registro.
+  - Exibição de informações básicas permitidas (nome, país, estado, faixa, status).
+- Garantir que textos da página de verificação sejam editáveis via CMS.
+
+**Entregáveis:**
+- Verificação pública funcionando.
+- Dados de exemplo para teste.
+
+**Instruções para a IA ao concluir a ETAPA 13:**
+- Explicar como o público pode verificar um registro.
+- Mencionar que ainda falta multilíngue e acabamento visual.
+- Próxima etapa: **ETAPA 14 – Multilingue (EN / ES / PT-BR)**.
+- Perguntar:  
+  > “Posso seguir para a próxima etapa (ETAPA 14 – Multilingue)?”
+
+---
+
+## ETAPA 14 – Multilingue (EN / ES / PT-BR)
+
+**Objetivo:**  
+Introduzir suporte a múltiplos idiomas, com conteúdo adaptável por país.
+
+**Tarefas da IA:**
+- Escolher estratégia de i18n (ex.: Next i18n, libs de tradução).
+- Permitir:
+  - Interface (labels, botões) traduzível.
+  - Conteúdo CMS com campos de idioma (EN/ES/PT-BR).
+- Implementar seleção de idioma:
+  - Por URL (`/en`, `/es`, `/pt-br`) ou por preferência do usuário.
+
+**Entregáveis:**
+- Site funcional em ao menos 2 idiomas de exemplo.
+- Estrutura pronta para o 3º.
+
+**Instruções para a IA ao concluir a ETAPA 14:**
+- Explicar como o multilingue está organizado.
+- Dizer que falta refinamento visual e ajustes finais.
+- Próxima etapa: **ETAPA 15 – UX/UI, responsividade e refinamento visual premium**.
+- Perguntar:  
+  > “Posso seguir para a próxima etapa (ETAPA 15 – UX/UI e responsividade)?”
+
+---
+
+## ETAPA 15 – UX/UI, responsividade e refinamento visual premium
+
+**Objetivo:**  
+Aplicar design premium, responsivo e consistente com a identidade TKIC (preto + dourado, moderno, humanizado).
+
+**Tarefas da IA:**
+- Refinar layouts:
+  - Home, About, Membership, Structure, Store, Painéis.
+- Garantir:
+  - Total responsividade (mobile-first, tablet, desktop).
+  - Tipografia legível, contraste adequado.
+  - Uso criterioso de preto/dourado.
+  - Imagens humanizadas (onde entrarão).
+- Criar componentes reutilizáveis:
+  - Botões, cards, seções de página, banners, etc.
+
+**Entregáveis:**
+- Layouts prontos e responsivos.
+- UI consistente em todas as páginas principais.
+
+**Instruções para a IA ao concluir a ETAPA 15:**
+- Descrever o estado visual do sistema.
+- Dizer que ainda faltam revisões de segurança, LGPD, logs e testes finais.
+- Próxima etapa: **ETAPA 16 – Segurança, LGPD, logs e auditoria**.
+- Perguntar:  
+  > “Posso seguir para a próxima etapa (ETAPA 16 – Segurança, LGPD, logs e auditoria)?”
+
+---
+
+## ETAPA 16 – Segurança, LGPD, logs e auditoria
+
+**Objetivo:**  
+Fortalecer segurança, privacidade de dados e rastreabilidade de ações.
+
+**Tarefas da IA:**
+- Implementar:
+  - Logs de ações administrativas (quem mudou o quê e quando).
+  - Registros de alterações em:
+    - Percentuais de repasse.
+    - Chaves de API.
+    - Webhooks.
+    - Planos.
+  - Políticas de senha forte.
+  - Boas práticas de armazenamento de chaves e segredos.
+- Criar:
+  - Página de Política de Privacidade.
+  - Página de Termos de Uso.
+  - Fluxos para consentimento de uso de imagem/dados conforme LGPD.
+
+**Entregáveis:**
+- Sistema com logs básicos.
+- Páginas de política e termos (textos podem ser placeholders, mas campos devem existir).
+
+**Instruções para a IA ao concluir a ETAPA 16:**
+- Explicar as medidas de segurança e privacidade implementadas.
+- Listar o que ainda falta (testes finais, documentação).
+- Próxima etapa: **ETAPA 17 – Testes finais, documentação e checklist de entrega**.
+- Perguntar:  
+  > “Posso seguir para a próxima etapa (ETAPA 17 – Testes e documentação)?”
+
+---
+
+## ETAPA 17 – Testes finais, documentação e checklist de entrega
+
+**Objetivo:**  
+Garantir que tudo está funcional, documentado e pronto para uso/apresentação.
+
+**Tarefas da IA:**
+- Sugerir e/ou implementar:
+  - Testes básicos (unitários e de integração, se possível).
+  - Roteiro de testes manuais (para o usuário seguir).
+- Produzir documentação:
+  - README completo (setup, stack, scripts).
+  - Guia rápido para Admin Mundial:
+    - Como mudar conteúdos no CMS.
+    - Como alterar percentuais de repasse.
+    - Como configurar chaves e webhooks.
+- Gerar um **checklist final**:
+  - [ ] Autenticação
+  - [ ] CMS
+  - [ ] Hierarquia
+  - [ ] Filiação
+  - [ ] Loja
+  - [ ] Marketplace
+  - [ ] Split
+  - [ ] Verificação pública
+  - [ ] Multilingue
+  - [ ] UX/UI responsivo
+  - [ ] Segurança básica
+
+**Entregáveis:**
+- Documentação consolidada.
+- Checklist final preenchido.
+
+**Instruções para a IA ao concluir a ETAPA 17:**
+- Apresentar:
+  - O que foi entregue.
+  - O que pode ser melhorado em versões futuras.
+- Perguntar ao usuário se deseja:
+  - Abrir uma **nova rodada de melhorias**.
+  - Ou encerrar o ciclo deste projeto.
+
+---

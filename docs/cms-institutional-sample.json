@@ -1,0 +1,103 @@
+{
+  "pages": [
+    {
+      "slug": "about",
+      "title": "Sobre a TKIC World",
+      "excerpt": "Missao, valores e atuacao global",
+      "language": "pt-BR",
+      "sections": [
+        {
+          "kind": "HERO",
+          "title": "Unindo o Karate mundial",
+          "body": "Governanca, transparencia e experiencia premium para filiados, instrutores e patrocinadores.",
+          "ctaLabel": "Conheca a estrutura",
+          "ctaLink": "/structure",
+          "position": 0
+        },
+        {
+          "kind": "RICH_TEXT",
+          "title": "Missao e valores",
+          "body": "Promover excelencia tecnica, etica e inclusao. Servir federacoes e praticantes com padrao global.",
+          "position": 1
+        }
+      ]
+    },
+    {
+      "slug": "about/history-karate",
+      "title": "Historia do Karate",
+      "language": "pt-BR",
+      "sections": [
+        {
+          "kind": "TIMELINE",
+          "title": "Linha do tempo",
+          "body": "Origem em Okinawa -> Difusao no Japao -> Expansao mundial.",
+          "position": 0
+        }
+      ]
+    },
+    {
+      "slug": "about/tkic-history",
+      "title": "Historia da TKIC",
+      "language": "pt-BR",
+      "sections": [
+        {
+          "kind": "RICH_TEXT",
+          "title": "Fundacao",
+          "body": "TKIC nasce para padronizar graduacoes, competicoes e formacao de instrutores.",
+          "position": 0
+        }
+      ]
+    },
+    {
+      "slug": "about/leadership",
+      "title": "Lideranca TKIC",
+      "language": "pt-BR",
+      "sections": [
+        {
+          "kind": "CARDS",
+          "title": "Lideranca mundial e continental",
+          "body": "Cards gerados a partir de Persons por escopo (WORLD, CONTINENT, COUNTRY, STATE).",
+          "position": 0
+        }
+      ]
+    },
+    {
+      "slug": "about/values",
+      "title": "Valores TKIC",
+      "language": "pt-BR",
+      "sections": [
+        {
+          "kind": "CARDS",
+          "title": "Codigo de conduta",
+          "body": "Respeito, disciplina, transparencia, meritocracia.",
+          "position": 0
+        }
+      ]
+    }
+  ],
+  "styles": [
+    {
+      "name": "Shotokan",
+      "description": "Tecnica linear, kihon forte, katas classicos.",
+      "origin": "Japao"
+    },
+    {
+      "name": "Shitoryu",
+      "description": "Mescla linear e circular, amplo repertorio de katas.",
+      "origin": "Japao"
+    }
+  ],
+  "persons": [
+    {
+      "name": "Sensei Mundial",
+      "title": "Diretor Tecnico",
+      "scopeLevel": "WORLD"
+    },
+    {
+      "name": "Sensei Continental",
+      "title": "Coordenador Continental",
+      "scopeLevel": "CONTINENT",
+      "continent": "Americas"
+    }
+  ]
+}
